@@ -1,0 +1,123 @@
+{
+  "businessName": "Malta Local Web Tools",
+  "defaultDemoShopName": "Sliema Cuts",
+  "tagline": "No monthly subscriptions. No expensive hardware. One-off setup.",
+  "accentColor": "#155eef",
+  "defaultTab": "queue",
+  "whatsappNumber": "+35699123456",
+  "currency": "€",
+  "locationLabel": "Malta",
+  "hero": {
+    "badge": "Malta Local Business Toolkit",
+    "headline": "Fast Web Tools & Tech Fixes for Local Businesses",
+    "subheadline": "No monthly subscriptions. No expensive hardware. One-off setup.",
+    "whatsappCta": "Message on WhatsApp",
+    "whatsappPrefill": "Hi! I just checked out the live web tools demo for {shopName} and I'd like to ask about a one-off setup for my business in Malta."
+  },
+  "demoPresets": [
+    "Sliema Cuts",
+    "Gzira Tech Fix",
+    "Valletta Spark Clean",
+    "Msida Auto Care"
+  ],
+  "bottomCta": {
+    "eyebrow": "Tech Fixer & Custom Builds",
+    "headline": "Have a broken website, messy booking system, or need a custom tool?",
+    "description": "Fast turnaround across Malta. Clear upfront pricing with zero monthly lock-in.",
+    "buttonText": "Send a Quick WhatsApp Message",
+    "whatsappPrefill": "Hi! I need help with a website fix or custom web tool for {shopName} in Malta. Can we chat?"
+  },
+  "queueDemo": {
+    "averageMinutesPerCustomer": 12,
+    "initialNowServing": 11,
+    "initialNextTicketNumber": 14,
+    "initialWaitingTickets": [
+      { "number": 12, "minutesAgo": 14 },
+      { "number": 13, "minutesAgo": 6 }
+    ]
+  },
+  "quoteDemo": {
+    "services": [
+      {
+        "id": "standard-clean",
+        "name": "Standard Clean",
+        "nameMt": "Tindif Standard",
+        "description": "Kitchen, bathroom, floors & surfaces",
+        "descriptionMt": "Kċina, kamra tal-banju, art u uċuħ",
+        "price": 45
+      },
+      {
+        "id": "deep-clean",
+        "name": "Deep Clean",
+        "nameMt": "Tindif Fil-Fond",
+        "description": "Full top-to-bottom detailing & descaling",
+        "descriptionMt": "Tindif sħiħ mill-qiegħ u tneħħija tal-ġir",
+        "price": 85
+      },
+      {
+        "id": "ac-servicing",
+        "name": "AC Servicing",
+        "nameMt": "Servizz tal-AC",
+        "description": "Filter wash, coil sanitize & gas check",
+        "descriptionMt": "Ħasil tal-filtri, sanitizzazzjoni u kontroll tal-gass",
+        "price": 50
+      }
+    ],
+    "sizes": [
+      { "id": "1-bed", "label": "1-Bed / Small", "labelMt": "Kamra 1 / Żgħir", "price": 0 },
+      { "id": "2-bed", "label": "2-Bed / Medium", "labelMt": "2 Kmamar / Medju", "price": 20 },
+      { "id": "3-bed", "label": "3-Bed / Large", "labelMt": "3 Kmamar / Kbir", "price": 40 }
+    ],
+    "addons": [
+      { "id": "balcony", "label": "Balcony Wash", "labelMt": "Ħasil tal-Gallarija", "price": 15 },
+      { "id": "oven", "label": "Oven Deep Clean", "labelMt": "Tindif tal-Forn", "price": 20 },
+      { "id": "express", "label": "Same-Day Express", "labelMt": "Servizz Fl-Istess Jum", "price": 25 }
+    ],
+    "areas": [
+      "Sliema",
+      "Gzira",
+      "Msida",
+      "St. Julian's",
+      "Birkirkara",
+      "Other"
+    ]
+  },
+  "trackerDemo": {
+    "statuses": [
+      "Received",
+      "In Progress",
+      "Ready for Pickup"
+    ],
+    "statusesMt": [
+      "Riċevut",
+      "Fi Progress",
+      "Lest għall-Ġbir"
+    ],
+    "initialJobs": [
+      {
+        "id": 104,
+        "customerName": "Luke Borg",
+        "item": "iPhone 15 Screen Repair",
+        "statusIndex": 2,
+        "price": 145,
+        "notes": "Original OLED fitted, True Tone calibrated, free tempered glass applied."
+      },
+      {
+        "id": 105,
+        "customerName": "Maria Camilleri",
+        "item": "MacBook Battery",
+        "statusIndex": 1,
+        "price": 110,
+        "notes": "Replacement battery installed. Running final charge-cycle diagnostics."
+      },
+      {
+        "id": 106,
+        "customerName": "Daniel Vella",
+        "item": "Brake Pad Replacement",
+        "statusIndex": 0,
+        "price": 95,
+        "notes": "Vehicle checked in. Front ceramic pads ready for afternoon bay slot."
+      }
+    ]
+  }
+}

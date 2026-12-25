@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "Malta Local Web Tools Showcase",
+  "short_name": "Malta Tools",
+  "description": "Fast, mobile-first walk-in queue, instant quote calculator, and job status tracker for local businesses in Malta.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0a0e16",
+  "theme_color": "#155eef",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#155eef">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <script>
+    try {
+      var savedScheme = localStorage.getItem("color-scheme");
+      if (savedScheme === "light" || savedScheme === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+      }
+    } catch (e) {}
+  </script>
+  <title>Fast Web Tools &amp; Tech Fixes for Local Businesses | Malta</title>
+  <meta name="description" content="Interactive mobile-first web tools for local businesses in Malta: walk-in queue, instant quote calculator, and repair job tracker. One-off setup, no subscriptions.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden" data-i18n="skipToMain">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <!-- Top Utility Bar: Brand + EN|MT Toggle + Theme Toggle -->
+      <div class="top-bar">
+        <div class="brand-lockup">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+            </svg>
+          </span>
+          <div class="brand-text">
+            <span id="brand-name" class="brand-name">Malta Local Web Tools</span>
+            <span id="brand-location" class="brand-location">Malta • Live Mobile Showcase</span>
+          </div>
+        </div>
+
+        <div class="top-bar-actions">
+          <div class="lang-switch" role="group" aria-label="Language selector">
+            <button type="button" id="lang-en" class="lang-btn" aria-pressed="true" data-lang="en">EN</button>
+            <button type="button" id="lang-mt" class="lang-btn" aria-pressed="false" data-lang="mt">MT</button>
+          </div>
+
+          <button type="button" id="theme-toggle" class="icon-btn theme-toggle">
+            <span class="theme-option theme-option--to-dark">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+              <span class="visually-hidden">Switch to dark theme</span>
+            </span>
+            <span class="theme-option theme-option--to-light">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+              </svg>
+              <span class="visually-hidden">Switch to light theme</span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Customize Demo Name Bar -->
+      <div class="customizer-bar">
+        <div class="customizer-input-row">
+          <label for="demo-shop-input" class="customizer-label">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+              <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            <span data-i18n="customizerLabel">Customize Demo Name</span>
+          </label>
+          <div class="customizer-field">
+            <input
+              id="demo-shop-input"
+              type="text"
+              maxlength="40"
+              autocomplete="organization"
+              placeholder="e.g. Sliema Cuts or Gzira Tech Fix"
+              aria-describedby="customizer-hint"
+            >
+            <button type="button" id="clear-shop-name" class="clear-input-btn" aria-label="Reset demo shop name">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <p id="customizer-hint" class="customizer-hint" data-i18n="customizerHint">
+          Type any shop name to instantly rebrand all 3 live demos below.
+        </p>
+        <div id="demo-preset-chips" class="preset-chips" role="group" aria-label="Quick sample shop names"></div>
+      </div>
+
+      <!-- Hero Section -->
+      <div class="hero">
+        <div class="hero-top-row">
+          <p id="hero-badge" class="hero-badge">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span id="hero-badge-text">Malta Local Business Toolkit</span>
+          </p>
+
+          <button type="button" id="install-app-btn" class="install-btn" aria-expanded="false" aria-controls="install-ios-tip">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span data-i18n="installApp">Install App</span>
+          </button>
+        </div>
+
+        <!-- iOS / Manual Add to Home Screen Tooltip -->
+        <div id="install-ios-tip" class="install-tip" hidden>
+          <div class="install-tip-body">
+            <strong id="install-tip-title" data-i18n="installTipTitle">Add to Home Screen</strong>
+            <p id="install-tip-text" data-i18n="installTipText">On iPhone/iPad Safari, tap Share and select "Add to Home Screen". On Chrome/Android, tap the browser menu and select "Install App".</p>
+          </div>
+          <button type="button" id="close-install-tip" class="icon-btn icon-btn--sm" aria-label="Dismiss install guide">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <h1 id="hero-headline" class="hero-headline">Fast Web Tools &amp; Tech Fixes for Local Businesses</h1>
+        <p id="hero-subheadline" class="hero-subheadline">No monthly subscriptions. No expensive hardware. One-off setup.</p>
+        <div class="hero-actions">
+          <a id="hero-whatsapp-cta" class="btn btn--whatsapp btn--lg" href="#" target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true" class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zM12.07 21.8h-.01a9.89 9.89 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.52-5.26c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.88-9.9 9.88zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+            </svg>
+            <span id="hero-whatsapp-text">Message on WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="site-main" tabindex="-1">
+    <div class="container">
+      <!-- Interactive Demo Switcher -->
+      <section class="showcase-section" aria-labelledby="demos-heading">
+        <div class="section-intro">
+          <h2 id="demos-heading" class="section-heading" data-i18n="demosHeading">Interactive Live Demos</h2>
+          <p class="section-subtitle" data-i18n="demosSubtitle">Tap any tool below — every button works live right on your phone.</p>
+        </div>
+
+        <div class="demo-tabs" role="tablist" aria-label="Interactive business tool demos">
+          <button
+            type="button"
+            id="tab-queue"
+            class="demo-tab"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panel-queue"
+            data-demo="queue"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+            <span data-i18n="tabQueue">Walk-In Queue</span>
+          </button>
+
+          <button
+            type="button"
+            id="tab-quote"
+            class="demo-tab"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-quote"
+            tabindex="-1"
+            data-demo="quote"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+              <line x1="8" y1="6" x2="16" y2="6"></line>
+              <line x1="8" y1="10" x2="16" y2="10"></line>
+              <line x1="8" y1="14" x2="12" y2="14"></line>
+              <line x1="8" y1="18" x2="12" y2="18"></line>
+            </svg>
+            <span data-i18n="tabQuote">Instant Quote</span>
+          </button>
+
+          <button
+            type="button"
+            id="tab-tracker"
+            class="demo-tab"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-tracker"
+            tabindex="-1"
+            data-demo="tracker"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+            </svg>
+            <span data-i18n="tabTracker">Job Tracker</span>
+          </button>
+        </div>
+
+        <!-- =========================================================
+             DEMO A: LIVE WALK-IN QUEUE
+        ========================================================= -->
+        <div
+          id="panel-queue"
+          class="demo-panel"
+          role="tabpanel"
+          aria-labelledby="tab-queue"
+        >
+          <div class="demo-card">
+            <div class="demo-card-header">
+              <div class="demo-shop-meta">
+                <span class="demo-kicker" data-i18n="queueKicker">Barbers • Salons • Clinics</span>
+                <h3 class="demo-title">
+                  <span data-shop-name>Sliema Cuts</span>
+                  <span class="demo-title-sub" data-i18n="queueTitleSub">Walk-In Queue</span>
+                </h3>
+              </div>
+              <button type="button" id="open-qr-btn" class="btn btn--secondary btn--sm">
+                <svg aria-hidden="true" class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7"></rect>
+                  <rect x="14" y="3" width="7" height="7"></rect>
+                  <rect x="3" y="14" width="7" height="7"></rect>
+                  <path d="M14 14h3v3h-3zM20 14v3h-3M14 20h6"></path>
+                </svg>
+                <span data-i18n="showCounterQr">Show Counter QR</span>
+              </button>
+            </div>
+
+            <!-- View Switcher: Customer vs Staff -->
+            <div class="segmented-switch" role="group" aria-label="Walk-in queue view mode">
+              <button type="button" id="queue-mode-customer" class="segmented-btn" aria-pressed="true" data-queue-mode="customer" data-i18n="customerView">
+                Customer View
+              </button>
+              <button type="button" id="queue-mode-staff" class="segmented-btn" aria-pressed="false" data-queue-mode="staff" data-i18n="staffView">
+                Staff View
+              </button>
+            </div>
+
+            <!-- Customer View -->
+            <div id="queue-customer-view" class="subview">
+              <div class="queue-board">
+                <div class="queue-now-serving">
+                  <span class="metric-label" data-i18n="nowServing">Now Serving</span>
+                  <span id="queue-serving-number" class="ticket-hero-number">#11</span>
+                </div>
+                <div class="queue-metrics-grid">
+                  <div class="metric-tile">
+                    <span class="metric-label" data-i18n="waiting">Waiting</span>
+                    <span id="queue-waiting-count" class="metric-value">2</span>
+                  </div>
+                  <div class="metric-tile">
+                    <span class="metric-label" data-i18n="estWait">Est. Wait</span>
+                    <span id="queue-est-wait" class="metric-value">~24 min</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- No Ticket Taken Yet -->
+              <div id="queue-take-box" class="queue-action-box">
+                <p class="queue-helper-text" data-i18n="queueHelper">Skip hovering by the door. Grab a digital ticket and see live progress on your phone.</p>
+                <button type="button" id="take-ticket-btn" class="btn btn--primary btn--xl">
+                  <span data-i18n="takeTicket">Take a Ticket</span>
+                </button>
+              </div>
+
+              <!-- Active Customer Ticket Card -->
+              <div id="queue-my-ticket" class="my-ticket-card" hidden>
+                <div class="my-ticket-top">
+                  <div>
+                    <span class="metric-label" data-i18n="yourTicket">Your Ticket</span>
+                    <div id="my-ticket-number" class="my-ticket-number">#14</div>
+                  </div>
+                  <span id="my-ticket-badge" class="status-pill status-pill--progress">In Queue</span>
+                </div>
+
+                <div class="my-ticket-stats">
+                  <div class="my-ticket-stat">
+                    <span class="metric-label" data-i18n="peopleAhead">People Ahead of You</span>
+                    <strong id="my-ticket-ahead" class="my-ticket-stat-val">2</strong>
+                  </div>
+                  <div class="my-ticket-stat">
+                    <span class="metric-label" data-i18n="yourEstWait">Your Est. Wait</span>
+                    <strong id="my-ticket-wait" class="my-ticket-stat-val">~24 min</strong>
+                  </div>
+                </div>
+
+                <p id="my-ticket-message" class="my-ticket-message">Stay nearby — we'll show when it's your turn.</p>
+
+                <div class="my-ticket-actions">
+                  <button type="button" id="leave-ticket-btn" class="btn btn--ghost btn--sm" data-i18n="leaveQueue">Leave Queue</button>
+                  <button type="button" id="take-another-ticket-btn" class="btn btn--secondary btn--sm" data-i18n="takeAnother">Take Another Ticket</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Staff View -->
+            <div id="queue-staff-view" class="subview" hidden>
+              <div class="staff-summary">
+                <div class="metric-tile">
+                  <span class="metric-label" data-i18n="nowServing">Now Serving</span>
+                  <span id="staff-serving-number" class="metric-value metric-value--accent">#11</span>
+                </div>
+                <div class="metric-tile">
+                  <span class="metric-label" data-i18n="ticketsWaiting">Tickets Waiting</span>
+                  <span id="staff-waiting-count" class="metric-value">2</span>
+                </div>
+              </div>
+
+              <div class="staff-controls">
+                <button type="button" id="call-next-btn" class="btn btn--primary btn--xl">
+                  <span>Call Next Customer</span>
+                </button>
+                <div class="staff-secondary-row">
+                  <button type="button" id="staff-add-walkin-btn" class="btn btn--secondary btn--sm" data-i18n="addWalkIn">
+                    + Add Walk-In
+                  </button>
+                  <button type="button" id="reset-queue-btn" class="btn btn--danger-subtle btn--sm" data-i18n="resetQueue">
+                    Reset Queue
+                  </button>
+                </div>
+              </div>
+
+              <div class="waiting-list-wrap">
+                <div class="list-header">
+                  <h4 class="list-title" data-i18n="waitingList">Waiting List</h4>
+                  <span id="staff-list-hint" class="list-hint" data-i18n="tapToSkip">Tap × to skip</span>
+                </div>
+                <ul id="staff-waiting-list" class="waiting-list" role="list"></ul>
+                <p id="staff-empty-state" class="empty-state" data-i18n="queueEmptyState" hidden>
+                  No customers currently waiting. Ready for walk-ins.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- =========================================================
+             DEMO B: INSTANT QUOTE CALCULATOR
+        ========================================================= -->
+        <div
+          id="panel-quote"
+          class="demo-panel"
+          role="tabpanel"
+          aria-labelledby="tab-quote"
+          hidden
+        >
+          <div class="demo-card">
+            <div class="demo-card-header">
+              <div class="demo-shop-meta">
+                <span class="demo-kicker" data-i18n="quoteKicker">Cleaners • AC Techs • Car Detailers • Handymen</span>
+                <h3 class="demo-title">
+                  <span data-shop-name>Sliema Cuts</span>
+                  <span class="demo-title-sub" data-i18n="quoteTitleSub">Instant Quote Calculator</span>
+                </h3>
+              </div>
+            </div>
+
+            <form id="quote-form" class="quote-form" novalidate>
+              <!-- Step 1: Service Type -->
+              <fieldset class="quote-step">
+                <legend class="step-legend">
+                  <span class="step-num">1</span>
+                  <span data-i18n="stepService">Choose Service</span>
+                </legend>
+                <div id="quote-services" class="option-grid option-grid--cards"></div>
+              </fieldset>
+
+              <!-- Step 2: Property / Size -->
+              <fieldset class="quote-step">
+                <legend class="step-legend">
+                  <span class="step-num">2</span>
+                  <span data-i18n="stepSize">Property / Size</span>
+                </legend>
+                <div id="quote-sizes" class="option-grid option-grid--pills"></div>
+              </fieldset>
+
+              <!-- Step 3: Optional Add-ons -->
+              <fieldset class="quote-step">
+                <legend class="step-legend">
+                  <span class="step-num">3</span>
+                  <span><span data-i18n="stepAddons">Add-Ons</span> <span class="legend-optional" data-i18n="optionalTag">(Optional)</span></span>
+                </legend>
+                <div id="quote-addons" class="addon-list"></div>
+              </fieldset>
+
+              <!-- Step 4: Malta Locality -->
+              <fieldset class="quote-step">
+                <legend class="step-legend">
+                  <span class="step-num">4</span>
+                  <span data-i18n="stepArea">Your Area in Malta</span>
+                </legend>
+                <div id="quote-areas" class="area-grid"></div>
+              </fieldset>
+            </form>
+
+            <!-- Live Total Price Summary -->
+            <div class="quote-summary-box">
+              <div class="quote-summary-top">
+                <div>
+                  <span class="metric-label" data-i18n="estimatedTotal">Estimated Total</span>
+                  <p id="quote-summary-meta" class="quote-summary-meta">Standard Clean • 1-Bed / Small • Sliema</p>
+                </div>
+                <div id="quote-total-price" class="quote-total-price" aria-live="polite">€45</div>
+              </div>
+
+              <ul id="quote-breakdown" class="quote-breakdown" role="list"></ul>
+
+              <a id="quote-whatsapp-btn" class="btn btn--whatsapp btn--xl" href="#" target="_blank" rel="noopener noreferrer">
+                <svg aria-hidden="true" class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zM12.07 21.8h-.01a9.89 9.89 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.52-5.26c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.88-9.9 9.88zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+                </svg>
+                <span data-i18n="bookPriceWhatsapp">Book This Price on WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- =========================================================
+             DEMO C: "IS IT READY YET?" JOB TRACKER
+        ========================================================= -->
+        <div
+          id="panel-tracker"
+          class="demo-panel"
+          role="tabpanel"
+          aria-labelledby="tab-tracker"
+          hidden
+        >
+          <div class="demo-card">
+            <div class="demo-card-header">
+              <div class="demo-shop-meta">
+                <span class="demo-kicker" data-i18n="trackerKicker">Phone Repairs • Mechanics • Tailors</span>
+                <h3 class="demo-title">
+                  <span data-shop-name>Sliema Cuts</span>
+                  <span class="demo-title-sub" data-i18n="trackerTitleSub">Job Status Tracker</span>
+                </h3>
+              </div>
+            </div>
+
+            <!-- View Switcher: Customer Lookup vs Shop Admin -->
+            <div class="segmented-switch" role="group" aria-label="Job tracker view mode">
+              <button type="button" id="tracker-mode-customer" class="segmented-btn" aria-pressed="true" data-tracker-mode="customer" data-i18n="customerLookup">
+                Customer Lookup
+              </button>
+              <button type="button" id="tracker-mode-admin" class="segmented-btn" aria-pressed="false" data-tracker-mode="admin" data-i18n="shopAdmin">
+                Shop Admin
+              </button>
+            </div>
+
+            <!-- Customer Lookup View -->
+            <div id="tracker-customer-view" class="subview">
+              <form id="tracker-lookup-form" class="lookup-form">
+                <label for="ticket-lookup-input" class="field-label" data-i18n="enterTicketNumber">Enter Ticket Number</label>
+                <div class="lookup-input-row">
+                  <div class="input-prefix-wrap">
+                    <span class="input-prefix" aria-hidden="true">#</span>
+                    <input
+                      id="ticket-lookup-input"
+                      type="text"
+                      inputmode="numeric"
+                      placeholder="104"
+                      autocomplete="off"
+                    >
+                  </div>
+                  <button type="submit" class="btn btn--primary" data-i18n="checkStatus">Check Status</button>
+                </div>
+              </form>
+
+              <div class="quick-tickets-bar">
+                <span class="quick-tickets-label" data-i18n="quickSampleTickets">Quick sample tickets:</span>
+                <div id="quick-ticket-buttons" class="preset-chips" role="group" aria-label="Sample ticket numbers"></div>
+              </div>
+
+              <!-- Lookup Result Card -->
+              <div id="tracker-result-card" class="job-result-card"></div>
+              <div id="tracker-not-found" class="empty-state empty-state--error" data-i18n="jobNotFound" hidden>
+                No job found for that ticket number. Try one of the sample tickets above.
+              </div>
+            </div>
+
+            <!-- Shop Admin View -->
+            <div id="tracker-admin-view" class="subview" hidden>
+              <form id="add-job-form" class="admin-add-form">
+                <h4 class="admin-form-title" data-i18n="addNewJob">Add New Job</h4>
+                <div class="form-grid">
+                  <div class="form-field">
+                    <label for="new-job-customer" class="field-label" data-i18n="customerName">Customer Name</label>
+                    <input id="new-job-customer" type="text" required maxlength="40" autocomplete="name" placeholder="e.g. Sarah Zammit">
+                  </div>
+                  <div class="form-field">
+                    <label for="new-job-item" class="field-label" data-i18n="itemRepair">Item / Repair</label>
+                    <input id="new-job-item" type="text" required maxlength="60" placeholder="e.g. Samsung S24 Charging Port">
+                  </div>
+                  <div class="form-field">
+                    <label for="new-job-price" class="field-label"><span data-i18n="estimatedCost">Estimated Cost</span> (<span data-currency>€</span>)</label>
+                    <input id="new-job-price" type="number" min="0" max="99999" step="1" required placeholder="65">
+                  </div>
+                  <div class="form-field form-field--full">
+                    <label for="new-job-notes" class="field-label"><span data-i18n="shopNotes">Shop Notes</span> <span class="legend-optional" data-i18n="optionalTag">(Optional)</span></label>
+                    <input id="new-job-notes" type="text" maxlength="140" placeholder="e.g. Diagnostic complete, parts in stock.">
+                  </div>
+                </div>
+                <button type="submit" class="btn btn--primary btn--full" data-i18n="addJobTicket">+ Add Job Ticket</button>
+              </form>
+
+              <div class="admin-jobs-header">
+                <h4 class="list-title"><span data-i18n="activeShopJobs">Active Shop Jobs</span> (<span id="admin-jobs-count">3</span>)</h4>
+                <button type="button" id="reset-jobs-btn" class="btn btn--ghost btn--xs" data-i18n="resetSamples">Reset Samples</button>
+              </div>
+              <ul id="admin-jobs-list" class="admin-jobs-list" role="list"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Section: Tech Fixer & Custom Builds -->
+      <section class="fixer-section" aria-labelledby="fixer-heading">
+        <div class="fixer-card">
+          <p id="bottom-eyebrow" class="fixer-eyebrow">Tech Fixer &amp; Custom Builds</p>
+          <h2 id="fixer-heading" class="fixer-headline">Have a broken website, messy booking system, or need a custom tool?</h2>
+          <p id="bottom-description" class="fixer-description">Fast turnaround across Malta. Clear upfront pricing with zero monthly lock-in.</p>
+          <a id="bottom-whatsapp-cta" class="btn btn--whatsapp btn--lg" href="#" target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true" class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zM12.07 21.8h-.01a9.89 9.89 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.52-5.26c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.88-9.9 9.88zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+            </svg>
+            <span id="bottom-whatsapp-text">Send a Quick WhatsApp Message</span>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p id="footer-copy" class="footer-copy">Built for local businesses in Malta • Zero monthly subscriptions</p>
+      <div class="footer-actions">
+        <button type="button" id="open-cloner-btn" class="btn btn--ghost btn--xs" data-i18n="setupNewClient">Setup New Client</button>
+        <button type="button" id="reset-all-btn" class="btn btn--ghost btn--xs" data-i18n="resetAllData">Reset All Demo Data</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Printable A4 Counter QR Modal (Native <dialog> with light-dismiss) -->
+  <dialog id="qr-dialog" class="app-dialog qr-dialog" closedby="any" aria-labelledby="qr-dialog-title">
+    <div class="dialog-body">
+      <div class="dialog-header">
+        <h1 id="qr-dialog-title" class="dialog-title" data-i18n="qrDialogTitle">A4 Counter Check-In Poster</h1>
+        <button type="button" id="close-qr-btn" class="icon-btn" aria-label="Close QR dialog" autofocus>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div id="qr-printable-card" class="qr-poster">
+        <div class="qr-poster-banner">
+          <span class="qr-poster-kicker" data-i18n="qrPosterKicker">LIVE WALK-IN QUEUE • NO APP NEEDED</span>
+          <p class="qr-poster-shop" data-shop-name>Sliema Cuts</p>
+        </div>
+
+        <div class="qr-poster-main">
+          <p class="qr-poster-heading" data-i18n="qrPosterHeading">Scan to Join the Walk-In Queue</p>
+          <div id="qr-svg-container" class="qr-svg-frame"></div>
+
+          <ol class="qr-poster-steps" aria-label="How to join the queue">
+            <li class="qr-step">
+              <span class="qr-step-badge" aria-hidden="true">1</span>
+              <strong data-i18n="qrStep1Title">Open Camera</strong>
+              <span data-i18n="qrStep1Desc">Point your phone camera at the QR code.</span>
+            </li>
+            <li class="qr-step">
+              <span class="qr-step-badge" aria-hidden="true">2</span>
+              <strong data-i18n="qrStep2Title">Tap the Link</strong>
+              <span data-i18n="qrStep2Desc">Opens instantly in your browser — no download.</span>
+            </li>
+            <li class="qr-step">
+              <span class="qr-step-badge" aria-hidden="true">3</span>
+              <strong data-i18n="qrStep3Title">Take a Ticket</strong>
+              <span data-i18n="qrStep3Desc">Track your live spot &amp; wait time on your phone.</span>
+            </li>
+          </ol>
+
+          <p id="qr-url-preview" class="qr-url-preview"></p>
+        </div>
+      </div>
+
+      <div class="dialog-actions">
+        <button type="button" id="print-qr-btn" class="btn btn--primary btn--full" data-i18n="printQrBtn">Print A4 Counter Poster</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Client Cloner Modal ("Setup New Client") -->
+  <dialog id="cloner-dialog" class="app-dialog cloner-dialog" closedby="any" aria-labelledby="cloner-dialog-title">
+    <div class="dialog-body">
+      <div class="dialog-header">
+        <div>
+          <h1 id="cloner-dialog-title" class="dialog-title" data-i18n="clonerTitle">Setup New Client</h1>
+          <p class="dialog-subtitle" data-i18n="clonerSubtitle">Customize branding &amp; pricing, preview live, or export config.json for a new repo.</p>
+        </div>
+        <button type="button" id="close-cloner-btn" class="icon-btn" aria-label="Close Client Cloner dialog" autofocus>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="cloner-form" class="cloner-form" novalidate>
+        <div class="form-grid">
+          <div class="form-field form-field--full">
+            <label for="cloner-business-name" class="field-label" data-i18n="clonerBusinessName">Business Name</label>
+            <input id="cloner-business-name" type="text" required maxlength="50" placeholder="e.g. Sliema Cuts">
+          </div>
+
+          <div class="form-field form-field--full">
+            <label for="cloner-tagline" class="field-label" data-i18n="clonerTagline">Tagline</label>
+            <input id="cloner-tagline" type="text" maxlength="110" placeholder="No monthly subscriptions. One-off setup.">
+          </div>
+
+          <div class="form-field">
+            <label for="cloner-whatsapp" class="field-label" data-i18n="clonerWhatsapp">WhatsApp Number</label>
+            <input id="cloner-whatsapp" type="tel" autocomplete="tel" placeholder="+356 9912 3456">
+          </div>
+
+          <div class="form-field">
+            <label for="cloner-default-tab" class="field-label" data-i18n="clonerDefaultTab">Default Demo Tab</label>
+            <select id="cloner-default-tab">
+              <option value="queue">Walk-In Queue</option>
+              <option value="quote">Instant Quote Calculator</option>
+              <option value="tracker">Job Status Tracker</option>
+            </select>
+          </div>
+
+          <div class="form-field form-field--full">
+            <label for="cloner-accent-color" class="field-label" data-i18n="clonerAccentColor">Accent Color</label>
+            <div class="accent-picker-row">
+              <div class="color-input-wrap">
+                <input id="cloner-accent-color" type="color" value="#155eef">
+                <span id="cloner-accent-hex" class="accent-hex">#155EEF</span>
+              </div>
+              <div id="cloner-accent-presets" class="accent-presets" role="group" aria-label="Accent color presets">
+                <button type="button" class="color-swatch" data-color="#155eef" style="--swatch:#155eef" aria-label="Malta Cobalt (#155eef)"></button>
+                <button type="button" class="color-swatch" data-color="#0d9488" style="--swatch:#0d9488" aria-label="Mediterranean Teal (#0d9488)"></button>
+                <button type="button" class="color-swatch" data-color="#d9480f" style="--swatch:#d9480f" aria-label="Valletta Terracotta (#d9480f)"></button>
+                <button type="button" class="color-swatch" data-color="#15803d" style="--swatch:#15803d" aria-label="Emerald Green (#15803d)"></button>
+                <button type="button" class="color-swatch" data-color="#7c3aed" style="--swatch:#7c3aed" aria-label="Royal Plum (#7c3aed)"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <fieldset class="cloner-services-fieldset">
+          <div class="cloner-services-head">
+            <legend class="field-label" data-i18n="clonerServicesLegend">Quote Calculator Services &amp; Prices</legend>
+            <button type="button" id="cloner-add-service-btn" class="btn btn--secondary btn--xs" data-i18n="clonerAddService">+ Add Service</button>
+          </div>
+          <div id="cloner-services-list" class="cloner-services-list"></div>
+        </fieldset>
+
+        <div class="cloner-actions">
+          <button type="submit" id="cloner-apply-btn" class="btn btn--primary btn--full" data-i18n="clonerApplyBtn">Apply Live Preview</button>
+          <button type="button" id="cloner-download-btn" class="btn btn--secondary btn--full">
+            <svg aria-hidden="true" class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span data-i18n="clonerDownloadBtn">Download config.json</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Centralized Live Region & Visual Toast Feedback -->
+  <div id="toast" class="toast" aria-hidden="true"></div>
+  <div id="sr-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
